@@ -2,7 +2,7 @@ const itemSection = document.getElementById("items");
 const addButton = document.getElementById("add");
 const calculateButton = document.getElementById("calculate");
 const taxAmount = document.getElementById("tax");
-const tipPercentage = document.getElementById("tip");
+const tipInput = document.getElementById("tip");
 
 const itemObjects = [];
 
@@ -35,28 +35,48 @@ const addEntry = () => {
     itemSection.appendChild(itemInformationSection);
 };
 
-const sumBasePricePerPerson = () => {
+const sumBasePricePerParty = () => {
 
-    const pricePerParty = {};
+    const basePricePerParty = {};
 
     for (let i = 0; i < itemObjects.length; i++) {
-        if (itemObjects[i].partyName in pricePerParty) {
-            pricePerParty[itemObjects[i].partyName] += itemObjects[i].itemCost;
+        if (itemObjects[i].partyName in basePricePerParty) {
+            basePricePerParty[itemObjects[i].partyName] += itemObjects[i].itemCost;
         } else {
-            pricePerParty[itemObjects[i].partyName] = itemObjects[i].itemCost;
+            basePricePerParty[itemObjects[i].partyName] = itemObjects[i].itemCost;
         }
     }
 
-    return pricePerParty;
+    return basePricePerParty;
 };
+
+const calculateTipAmountPerParty = (basePricePerParty) => {
+    const tipPercentage = tipInput.value/100;
+    const tipAmountPerParty = {};
+    for (const party in basePricePerParty) {
+        if (basePricePerParty.hasOwnProperty(party)) {
+        tipAmountPerParty[party] = basePricePerParty[party]*tipPercentage;
+        }
+    }
+    return tipAmountPerParty;
+}
 
 const calculateTaxPercentage = (sumWithoutTax) => {
-    const taxPercentage = (taxAmount.value/sumWithoutTax).toFixed(2);
-    const taxPercentageAsNumber = parseFloat(taxPercentage)
-    return taxPercentageAsNumber;
+    const taxPercentage = taxAmount.value/sumWithoutTax;
+    return taxPercentage;
 };
 
-const calculateFinalPricePerPerson = () => {
+const calculateTaxAmountPerParty = (basePricePerParty, taxPercentage) => {
+    const taxAmountPerParty = {};
+    for (const party in basePricePerParty) {
+        if (basePricePerParty.hasOwnProperty(party)) {
+            taxAmountPerParty[party] = basePricePerParty[party]*taxPercentage;
+        }
+    }
+    return taxAmountPerParty;
+}
+
+const calculateFinalPricePerParty = () => {
 
 }
 
@@ -75,7 +95,9 @@ const calculateResults = () => {
         itemObjects.push(itemObject)
     }
 
-    const pricePerParty = sumBasePricePerPerson();
+    const basePricePerParty = sumBasePricePerParty();
+
+    const tipPerParty = calculateTipAmountPerParty(basePricePerParty);
 
     let sumWithoutTax = 0;
     for (let i=0; i <itemObjects.length;i++) {
@@ -84,9 +106,11 @@ const calculateResults = () => {
 
     const taxPercentage = calculateTaxPercentage(sumWithoutTax);
 
-    console.log(pricePerParty)
+    const taxAmountPerParty = calculateTaxAmountPerParty(basePricePerParty,taxPercentage);
 
-    console.log(taxPercentage)
+    // console.log(pricePerParty)
+
+    // console.log(taxPercentage)
 };
 
 addButton.addEventListener("click", () => addEntry());
