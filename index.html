@@ -16,15 +16,21 @@
             <button id="add">Add Item</button>
         </div>
         <div>
-            <h1>Tax & Tip</h1>
-            <input id="tax" type="number" placeholder="Tax Amount">
-            <input id="tip" type="number" placeholder="Tip %">
+            <h2>Tax & Tip</h2>
+            <div class="tipTaxInputs">
+                <input id="tax" type="number" placeholder="Tax Amount">
+                <input id="tip" type="number" placeholder="Tip %">
+            </div>
+            * Tip Calculated After Tax? <input id="tipType" type="checkbox">
         </div>
         <div id="results">
             <h2>Results</h2>
             <button id="calculate">Calculate</button>
         </div>
 
+        <footer>
+            <p>* Select if tip is being calculated on top of tax, don't select if tip is applied only to base price</p>
+        </footer>
         
         <script src="./scripts.js" async defer></script>
     </body>
